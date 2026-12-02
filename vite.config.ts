@@ -65,6 +65,7 @@ export default defineConfig(({ command }) => ({
         '/research/gbsq',
         ...Object.keys(scaleIndex).map((key) => `/scale/${key}`),
       ],
+      exclude: ['/baidu_verify_codeva-mnWcOx8QhD', '/google0bc7db9ffb007a0a'],
       generateRobotsTxt: true,
       changefreq: {
         '*': 'daily',
@@ -72,11 +73,6 @@ export default defineConfig(({ command }) => ({
         '/scale': 'weekly',
         '/research/gbsq': 'weekly',
         '/': 'weekly',
-      },
-      priority: {
-        '*': 1.0,
-        '/about': 0.8,
-        '/research/gbsq': 0.8,
       },
     }),
   ],
