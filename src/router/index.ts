@@ -29,6 +29,7 @@ export const routes: RouteRecordRaw[] = [
     component: () => import('@/views/ScaleIndexView.vue'),
     meta: {
       title: '量表列表',
+      fullscreen: true,
     },
     props: (to) => ({
       includedTag: parseTagQuery(to.query['included-tag']),

@@ -1,5 +1,6 @@
 <template>
   <main class="scale-index">
+    <div class="avoid-header"></div>
     <div class="title-line">
       <h2 class="title">量表</h2>
       <div class="tag-filter">
@@ -83,6 +84,9 @@ import { ALL_TAG_VALUES, TAG_GROUP_VIEWS, tagEntriesOf, tagValuesOf } from '@/ty
 import type { TagFilterState } from '@/types/scaleTags';
 import { stringifyTagQuery } from '@/scripts/tagQuery';
 import type { ScaleIndexItem } from '@/types/scaleIndex';
+
+const fullscreen = defineModel<boolean>('fullscreen');
+fullscreen.value = true;
 
 const props = withDefaults(
   defineProps<{ includedTag?: string[]; excludedTag?: string[]; q?: string }>(),
@@ -257,9 +261,30 @@ onMounted(() => {
 <style scoped lang="scss">
 @use '@/styles/theme.scss' as *;
 
-.scale-index {
+main.scale-index {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  @supports (min-height: 100dvh) {
+    min-height: 100dvh;
+  }
+  box-sizing: border-box;
   padding: 2em;
+  .avoid-header {
+    height: 3.5em;
+    @media print {
+      height: 0;
+    }
+  }
+  hr {
+    margin-top: 0.5em;
+    margin-bottom: 1.7em;
+    margin-left: 0;
+    margin-right: 0;
+  }
 }
+
 .title-line {
   font-size: 1.5em;
   display: flex;
@@ -395,25 +420,35 @@ onMounted(() => {
         }
       }
     }
+    @media print and (max-width: 50em) {
+      .icon {
+        display: none;
+      }
+    }
   }
 }
 .scale-list {
-  margin-top: 1.2em;
+  flex: 1 0 auto;
   overflow-y: hidden;
+  display: flex;
+  flex-direction: column;
   .scale-item-container {
+    flex: 1 0 auto;
     padding: 0;
     margin: 0;
     list-style: none;
     position: relative;
-    min-height: 20vh;
+    @supports not (min-height: 20dvh) {
+      min-height: 20vh;
+    }
     overflow: hidden;
+    height: 100%;
     .scale-item {
       margin: 1em 0;
       padding: 1em;
       border-radius: 1em;
       @include motion.transition(background 0.3s);
       break-inside: avoid;
-      flex: 1 1 auto;
       width: 100%;
       box-sizing: border-box;
       @include theme.use {
