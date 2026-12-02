@@ -14,11 +14,27 @@
 import { title, fullscreen, hideHeader } from './router';
 import PageHeader from '@/components/PageHeader.vue';
 import { useHead } from '@unhead/vue';
+import { useRoute } from 'vue-router';
+
+const route = useRoute();
+const meta = computed(() => {
+  const metaHead = route.meta.metaHead as
+    | { summary: string; title: string; keywords: string }
+    | undefined;
+  if (!metaHead) return [];
+
+  return [
+    { name: 'keywords', content: metaHead.keywords },
+    { property: 'og:description', content: metaHead.summary },
+    { name: 'twitter:description', content: metaHead.summary },
+    { name: 'twitter:title', content: metaHead.title },
+  ];
+});
 
 useHead({
   title,
   htmlAttrs: { lang: 'zh-CN' },
-  meta: [{ property: 'og:title', content: title }],
+  meta: computed(() => [{ property: 'og:title', content: title.value }, ...meta.value]),
 });
 </script>
 <style scoped lang="scss">
