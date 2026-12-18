@@ -266,17 +266,22 @@ main.scale-index {
   flex-direction: column;
   justify-content: flex-start;
   align-items: stretch;
+
   @supports (min-height: 100dvh) {
     min-height: 100dvh;
   }
+
   box-sizing: border-box;
   padding: 2em;
+
   .avoid-header {
     height: 3.5em;
+
     @media print {
       height: 0;
     }
   }
+
   hr {
     margin-top: 0.5em;
     margin-bottom: 1.7em;
@@ -292,6 +297,7 @@ main.scale-index {
   align-items: end;
   gap: 1em;
   position: relative;
+
   & > h2 {
     margin: 0;
     padding: 0;
@@ -305,29 +311,35 @@ main.scale-index {
       padding: 0.2em 0.5em;
       border-radius: 0.5em 0.5em 0 0;
       @include motion.transition(background 0.3s);
+
       span.tag-filter-num {
         font-size: 0.6em;
         opacity: 0.5;
       }
+
       &:focus {
         @include theme.use {
           color: theme.get('active-color');
         }
       }
     }
+
     &:focus-within > .trigger,
     &:hover > .trigger {
       @include theme.use {
         background: color.mix(theme.get('strong-color'), theme.get('background'), 10%);
       }
     }
+
     &:hover > .tag-list-box,
     &:focus-within > .tag-list-box {
       height: auto;
+
       @supports (height: calc-size(auto, size)) {
         height: calc-size(auto, size);
       }
     }
+
     & > .tag-list-box {
       font-size: 0.7em;
       z-index: 1;
@@ -344,9 +356,11 @@ main.scale-index {
       width: 26em;
       max-width: 90vw;
       height: 0;
+
       @include theme.use {
         background: color.mix(theme.get('strong-color'), theme.get('background'), 10%);
       }
+
       & > .legend {
         display: flex;
         justify-content: center;
@@ -356,9 +370,11 @@ main.scale-index {
         font-size: 0.5em;
         opacity: 0.6;
       }
+
       & > .tag-groups {
         border-spacing: 0.1em 0.5em;
         margin: 0 0.5em;
+
         tr {
           td.group-name {
             font-size: 0.8em;
@@ -367,6 +383,7 @@ main.scale-index {
             vertical-align: middle;
             text-align: right;
           }
+
           td.tag-list {
             ul {
               padding: 0;
@@ -381,6 +398,7 @@ main.scale-index {
       }
     }
   }
+
   & > .search {
     margin-right: 0;
     display: flex;
@@ -389,6 +407,7 @@ main.scale-index {
     align-items: center;
     flex: 1 0 auto;
     height: 1.6em;
+
     input {
       flex: 1 1 0;
       display: block;
@@ -396,11 +415,13 @@ main.scale-index {
       padding: 0.5em 1em;
       height: 1em;
     }
+
     .icon {
       z-index: 1;
       pointer-events: none;
       padding-right: 0.2em;
     }
+
     @media screen and (max-width: 50em) {
       input {
         position: absolute;
@@ -420,6 +441,7 @@ main.scale-index {
         }
       }
     }
+
     @media print and (max-width: 50em) {
       .icon {
         display: none;
@@ -427,22 +449,27 @@ main.scale-index {
     }
   }
 }
+
 .scale-list {
   flex: 1 0 auto;
   overflow-y: hidden;
   display: flex;
   flex-direction: column;
+
   .scale-item-container {
     flex: 1 0 auto;
     padding: 0;
     margin: 0;
     list-style: none;
     position: relative;
+
     @supports not (min-height: 20dvh) {
       min-height: 20vh;
     }
+
     overflow: hidden;
     height: 100%;
+
     .scale-item {
       margin: 1em 0;
       padding: 1em;
@@ -451,63 +478,83 @@ main.scale-index {
       break-inside: avoid;
       width: 100%;
       box-sizing: border-box;
+
       @include theme.use {
         background: color.mix(theme.get('active-color'), theme.get('background'), 10%);
       }
+
       &:focus-within {
         @include theme.use {
           background: color.mix(theme.get('strong-color'), theme.get('background'), 10%);
         }
       }
+
       &:hover {
         @include theme.use {
           background: color.mix(theme.get('active-color'), theme.get('background'), 30%);
         }
       }
+
+      & > a {
+        display: block;
+      }
     }
+
     .no-result {
       text-align: center;
       font-size: 1.5em;
 
       padding: 1em 0;
+
       @include theme.use {
         color: theme.mix('color', 'background', 50%);
       }
     }
+
     .scale-list-enter-active,
     .scale-list-leave-active,
     .scale-list-move {
       @include motion.transition(all 0.3s cubic-bezier(0.55, 0, 0.1, 1));
     }
+
     .scale-list-leave-active {
       position: absolute;
     }
+
     .scale-list-leave-to {
       z-index: -1;
       opacity: 0;
       transform: scale(0.9);
     }
+
     .scale-list-enter-from {
       opacity: 0;
       transform: scale(1.1);
     }
   }
+
   @media print {
     .scale-item {
       border: 0.2em solid;
+
       @include theme.use {
         border-color: rgba(theme.get('color'), 1);
       }
+
       .tag {
         border: 0.1em solid;
+
         @include theme.use {
           border-color: rgba(theme.get('color'), 1);
         }
+
         &.tag-untrusted {
           border: 0.2em solid;
         }
+
         &.tag-included {
           border: 0.2em solid;
+
           @include theme.use {
             border-color: rgba(theme.get('strong-color'), 1);
           }
@@ -516,30 +563,37 @@ main.scale-index {
     }
   }
 }
+
 .scale-link {
   text-decoration: none;
   outline: none;
   position: relative;
+
   @include theme.use {
     color: theme.get('color');
   }
+
   .scale-desc {
     text-overflow: ellipsis;
     padding: 1em;
   }
+
   .scale-name {
     font-size: 1.8em;
     font-weight: bold;
     padding: 0.2em 0;
   }
+
   p {
     margin: 0;
   }
+
   .tag-list {
     display: flex;
     flex-wrap: wrap;
     padding: 0 1em;
     gap: 1em;
+
     .tag {
       padding: 0.2em 0.5em;
       border-radius: 0.4em;
@@ -548,19 +602,23 @@ main.scale-index {
       @include theme.use {
         background: color.mix(theme.get('active-color'), theme.get('background'), 50%);
       }
+
       &.tag-untrusted {
         @include theme.use {
           background: color.mix(theme.get('strong-color'), theme.get('background'), 30%);
         }
       }
+
       &.tag-included {
         font-weight: bold;
+
         @include theme.use {
           background: theme.mix('strong-color', 'background', 30%);
         }
       }
     }
   }
+
   .id {
     position: absolute;
     top: -0.5em;
@@ -568,6 +626,7 @@ main.scale-index {
     opacity: 0.3;
   }
 }
+
 .scale-list *::highlight(search-results) {
   @include theme.use {
     color: yellow;
